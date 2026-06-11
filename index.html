@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- EDIT: Change the title to whatever you'd like shown in the browser tab -->
+  <title>captures by noor — content creation, London</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — edit colours here to restyle the whole site
+       ============================================================ */
+    :root {
+      --navy:   #0E1628;
+      --crimson:#8B1A2F;
+      --amber:  #C98A3A;
+      --cream:  #F5F0E8;
+      --mist:   #E8E2D8;
+      --ink:    #1C1C1C;
+      --mid:    #6B6560;
+
+      --display: 'Cormorant Garamond', Georgia, serif;
+      --body:    'DM Sans', system-ui, sans-serif;
+
+      --section-pad: clamp(5rem, 10vw, 9rem);
+      --gutter:      clamp(1.5rem, 5vw, 5rem);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--body);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       NAV
+       ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem var(--gutter);
+      background: rgba(245, 240, 232, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+    }
+
+    .nav-logo span {
+      color: var(--crimson);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--crimson); }
+
+    /* Hamburger — mobile only */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      transition: all 0.3s;
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    #home {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: calc(var(--section-pad) + 4rem) var(--gutter) var(--section-pad);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Signature element: a slow-rotating amber ring behind the headline */
+    #home::before {
+      content: '';
+      position: absolute;
+      width: min(70vw, 520px);
+      height: min(70vw, 520px);
+      border-radius: 50%;
+      border: 1px solid rgba(201, 138, 58, 0.18);
+      animation: rotate 40s linear infinite;
+      pointer-events: none;
+    }
+    #home::after {
+      content: '';
+      position: absolute;
+      width: min(55vw, 400px);
+      height: min(55vw, 400px);
+      border-radius: 50%;
+      border: 1px solid rgba(139, 26, 47, 0.12);
+      animation: rotate 28s linear infinite reverse;
+      pointer-events: none;
+    }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      #home::before, #home::after { animation: none; }
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 720px; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: var(--display);
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--crimson);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: var(--mid);
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      background: var(--navy);
+      color: var(--cream);
+      font-family: var(--body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 2px solid var(--navy);
+      transition: background 0.25s, color 0.25s;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      background: transparent;
+      color: var(--navy);
+      font-family: var(--body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 2px solid var(--navy);
+      transition: background 0.25s, color 0.25s;
+      cursor: pointer;
+      margin-left: 1rem;
+    }
+    .btn-outline:hover {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    /* ============================================================
+       ABOUT STRIP (below hero, inside #home section visually)
+       ============================================================ */
+    #about {
+      background: var(--navy);
+      padding: var(--section-pad) var(--gutter);
+    }
+
+    .about-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-heading {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-heading em { font-style: italic; color: var(--amber); }
+
+    .about-body {
+      color: rgba(245,240,232,0.7);
+      font-weight: 300;
+      font-size: 0.97rem;
+      line-height: 1.8;
+    }
+
+    /* EDIT: Replace these stat numbers with your own real numbers */
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .stat-item {}
+    .stat-number {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.5);
+      margin-top: 0.4rem;
+    }
+
+    /* ============================================================
+       PORTFOLIO
+       ============================================================ */
+    #portfolio {
+      padding: var(--section-pad) var(--gutter);
+      background: var(--cream);
+    }
+
+    .section-header {
+      max-width: 960px;
+      margin: 0 auto 3.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .section-heading em { font-style: italic; color: var(--crimson); }
+
+    .section-link {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      border-bottom: 1px solid var(--crimson);
+      padding-bottom: 2px;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .section-link:hover { opacity: 0.65; }
+
+    /* Portfolio grid */
+    .portfolio-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* EDIT: Each .portfolio-card links to your actual content (reel, video, etc.)
+       Replace the placeholder background colours with your real images:
+       background-image: url('your-image.jpg');  */
+    .portfolio-card {
+      position: relative;
+      aspect-ratio: 9/16;
+      overflow: hidden;
+      background: var(--navy);
+      cursor: pointer;
+    }
+
+    .portfolio-card:nth-child(2) { background: #1A2540; }
+    .portfolio-card:nth-child(3) { background: #2C1215; }
+    .portfolio-card:nth-child(4) { background: #1F1A10; }
+    .portfolio-card:nth-child(5) { background: #0E1628; }
+    .portfolio-card:nth-child(6) { background: #1A1208; }
+
+    /* Placeholder label — remove these once you add real images */
+    .portfolio-card::before {
+      content: attr(data-label);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(245,240,232,0.3);
+      letter-spacing: 0.06em;
+    }
+
+    .portfolio-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14,22,40,0.85) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+
+    .portfolio-card:hover .portfolio-card-overlay { opacity: 1; }
+
+    .portfolio-card-meta {
+      color: var(--cream);
+    }
+    .portfolio-card-meta .card-title {
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .portfolio-card-meta .card-type {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-top: 0.3rem;
+    }
+
+    /* ============================================================
+       PACKAGES
+       ============================================================ */
+    #packages {
+      padding: var(--section-pad) var(--gutter);
+      background: var(--mist);
+    }
+
+    .packages-inner { max-width: 960px; margin: 0 auto; }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .package-card {
+      background: var(--cream);
+      padding: 2.5rem 2rem;
+      border: 1px solid transparent;
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .package-card:hover {
+      border-color: var(--amber);
+      transform: translateY(-4px);
+    }
+
+    .package-card.featured {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .package-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: var(--amber);
+      color: var(--navy);
+      padding: 0.3rem 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .package-name {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .package-card.featured .package-name { color: var(--cream); }
+
+    .package-price {
+      font-family: var(--display);
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--crimson);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .package-card.featured .package-price { color: var(--amber); }
+
+    .package-price-note {
+      font-size: 0.78rem;
+      color: var(--mid);
+      margin-bottom: 1.8rem;
+    }
+    .package-card.featured .package-price-note { color: rgba(245,240,232,0.5); }
+
+    .package-divider {
+      width: 2rem;
+      height: 1px;
+      background: var(--mist);
+      margin-bottom: 1.8rem;
+    }
+    .package-card.featured .package-divider { background: rgba(245,240,232,0.2); }
+
+    .package-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .package-features li {
+      font-size: 0.88rem;
+      font-weight: 300;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--mist);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--ink);
+    }
+    .package-card.featured .package-features li {
+      color: rgba(245,240,232,0.8);
+      border-bottom-color: rgba(245,240,232,0.1);
+    }
+
+    .package-features li::before {
+      content: '—';
+      color: var(--amber);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .package-cta {
+      display: block;
+      text-align: center;
+      padding: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      transition: background 0.2s, color 0.2s;
+    }
+    .package-card.featured .package-cta {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .package-card:hover .package-cta,
+    .package-card.featured:hover .package-cta {
+      background: var(--navy);
+      color: var(--cream);
+      border-color: var(--navy);
+    }
+
+    .packages-note {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: var(--mid);
+      font-weight: 300;
+    }
+
+    /* ============================================================
+       CONTACT
+       ============================================================ */
+    #contact {
+      padding: var(--section-pad) var(--gutter);
+      background: var(--navy);
+      text-align: center;
+    }
+
+    .contact-inner { max-width: 600px; margin: 0 auto; }
+
+    .contact-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-heading {
+      font-family: var(--display);
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-heading em { font-style: italic; color: var(--crimson); }
+
+    .contact-sub {
+      color: rgba(245,240,232,0.6);
+      font-weight: 300;
+      font-size: 0.97rem;
+      margin-bottom: 3rem;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn-amber {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: var(--amber);
+      color: var(--navy);
+      font-family: var(--body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 2px solid var(--amber);
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-amber:hover {
+      background: transparent;
+      color: var(--amber);
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: transparent;
+      color: var(--cream);
+      font-family: var(--body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 2px solid rgba(245,240,232,0.3);
+      transition: border-color 0.25s;
+    }
+    .btn-ghost:hover { border-color: var(--cream); }
+
+    .contact-handle {
+      font-family: var(--display);
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(245,240,232,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(245,240,232,0.08);
+      padding: 2rem var(--gutter);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: var(--display);
+      font-size: 1rem;
+      color: rgba(245,240,232,0.5);
+    }
+    .footer-logo span { color: var(--crimson); font-style: italic; }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(245,240,232,0.3);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--navy);
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        z-index: 99;
+      }
+      .nav-links.open a {
+        color: var(--cream);
+        font-size: 1rem;
+        letter-spacing: 0.18em;
+      }
+      .nav-toggle { display: flex; z-index: 101; }
+
+      .about-inner       { grid-template-columns: 1fr; gap: 3rem; }
+      .portfolio-grid    { grid-template-columns: repeat(2, 1fr); }
+      .packages-grid     { grid-template-columns: 1fr; }
+      .btn-outline       { margin-left: 0; margin-top: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       SCROLL REVEAL — subtle fade-up on enter
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAV
+       ============================================================ -->
+  <nav>
+    <!-- EDIT: Change the logo text below -->
+    <a href="#home" class="nav-logo">captures <span>by noor</span></a>
+
+    <button class="nav-toggle" aria-label="Open menu" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about"     onclick="closeNav()">About</a></li>
+      <li><a href="#portfolio" onclick="closeNav()">Work</a></li>
+      <li><a href="#packages"  onclick="closeNav()">Packages</a></li>
+      <li><a href="#contact"   onclick="closeNav()">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section id="home">
+    <div class="hero-inner">
+      <!-- EDIT: Eyebrow text -->
+      <span class="hero-eyebrow">London-based content creation</span>
+
+      <!-- EDIT: Main headline -->
+      <h1 class="hero-title">
+        Content that<br /><em>lives</em> beyond<br />the moment.
+      </h1>
+
+      <!-- EDIT: Subheading -->
+      <p class="hero-sub">
+        Short-form video and graphic content for events, brands, and businesses —
+        captured and edited same day.
+      </p>
+
+      <div>
+        <a href="#portfolio" class="btn-primary">See my work</a>
+        <a href="#packages"  class="btn-outline">View packages</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT
+       ============================================================ -->
+  <section id="about">
+    <div class="about-inner">
+
+      <div class="reveal">
+        <p class="about-label">About</p>
+        <!-- EDIT: About heading -->
+        <h2 class="about-heading">
+          I turn your event into<br /><em>content people share.</em>
+        </h2>
+        <!-- EDIT: About body text — write in your own voice -->
+        <p class="about-body">
+          I'm Noor — a London-based content creator specialising in short-form video and
+          graphic content for events, pop-ups, and small businesses. I cover your event
+          live, edit on the day, and hand you reels and graphics that are ready to post
+          before the night is over.<br /><br />
+          captures_bynoor launched in January 2026 and has since worked with a growing
+          roster of London event organisers and brands who want content that actually
+          performs — not just pretty pictures.
+        </p>
+      </div>
+
+      <!-- EDIT: Replace these numbers with your real stats -->
+      <div class="about-stats reveal">
+        <div class="stat-item">
+          <div class="stat-number">20+</div>
+          <div class="stat-label">Events covered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1-day</div>
+          <div class="stat-label">Turnaround</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">London-based</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">Jan '26</div>
+          <div class="stat-label">Est.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PORTFOLIO
+       ============================================================ -->
+  <section id="portfolio">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">Work</p>
+        <h2 class="section-heading">Selected<br /><em>projects</em></h2>
+      </div>
+      <!-- EDIT: Link to your Instagram profile -->
+      <a href="https://instagram.com/captures_bynoor" target="_blank" class="section-link">
+        View all on Instagram ↗
+      </a>
+    </div>
+
+    <!-- EDIT: Each card should link to a reel, video, or project page.
+         Replace href="#" with the actual link.
+         Add a real background image with: style="background-image:url('your-photo.jpg'); background-size:cover; background-position:center;"
+         Delete the data-label attribute once you have real images. -->
+    <div class="portfolio-grid">
+
+      <a href="#" target="_blank" class="portfolio-card" data-label="Add your image">
+        <div class="portfolio-card-overlay">
+          <div class="portfolio-card-meta">
+            <!-- EDIT: Project title and type -->
+            <div class="card-title">Brand Launch Night</div>
+            <div class="card-type">Event reel</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" target="_blank" class="portfolio-card" data-label="Add your image">
+        <div class="portfolio-card-overlay">
+          <div class="portfolio-card-meta">
+            <div class="card-title">Pop-up Market, Shoreditch</div>
+            <div class="card-type">Same-day reel</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" target="_blank" class="portfolio-card" data-label="Add your image">
+        <div class="portfolio-card-overlay">
+          <div class="portfolio-card-meta">
+            <div class="card-title">Birthday Celebration</div>
+            <div class="card-type">Highlights reel</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" target="_blank" class="portfolio-card" data-label="Add your image">
+        <div class="portfolio-card-overlay">
+          <div class="portfolio-card-meta">
+            <div class="card-title">Product Launch</div>
+            <div class="card-type">Brand content</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" target="_blank" class="portfolio-card" data-label="Add your image">
+        <div class="portfolio-card-overlay">
+          <div class="portfolio-card-meta">
+            <div class="card-title">Corporate Event</div>
+            <div class="card-type">Event coverage</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" target="_blank" class="portfolio-card" data-label="Add your image">
+        <div class="portfolio-card-overlay">
+          <div class="portfolio-card-meta">
+            <div class="card-title">Wedding Reception</div>
+            <div class="card-type">Wedding reel</div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PACKAGES
+       ============================================================ -->
+  <section id="packages">
+    <div class="packages-inner">
+
+      <div class="section-header reveal">
+        <div>
+          <p class="section-label">Packages</p>
+          <h2 class="section-heading">Transparent<br /><em>pricing</em></h2>
+        </div>
+      </div>
+
+      <div class="packages-grid">
+
+        <!-- ======= PACKAGE 1 — EDIT below ======= -->
+        <div class="package-card reveal">
+          <div class="package-name">Essential</div>
+          <!-- EDIT: Price -->
+          <div class="package-price">£150</div>
+          <div class="package-price-note">per event</div>
+          <div class="package-divider"></div>
+          <!-- EDIT: Features list — add or remove <li> items -->
+          <ul class="package-features">
+            <li>Up to 2 hours coverage</li>
+            <li>1 short-form reel (60–90 sec)</li>
+            <li>5 edited graphics/stills</li>
+            <li>Delivered within 48 hours</li>
+            <li>1 revision round</li>
+          </ul>
+          <a href="#contact" class="package-cta">Enquire</a>
+        </div>
+
+        <!-- ======= PACKAGE 2 — FEATURED — EDIT below ======= -->
+        <div class="package-card featured reveal">
+          <div class="package-badge">Most popular</div>
+          <div class="package-name">Standard</div>
+          <!-- EDIT: Price -->
+          <div class="package-price">£300</div>
+          <div class="package-price-note">per event</div>
+          <div class="package-divider"></div>
+          <ul class="package-features">
+            <li>Up to 4 hours coverage</li>
+            <li>2 short-form reels</li>
+            <li>10 edited graphics/stills</li>
+            <li>Same-day delivery option</li>
+            <li>2 revision rounds</li>
+            <li>Story-format content included</li>
+          </ul>
+          <a href="#contact" class="package-cta">Enquire</a>
+        </div>
+
+        <!-- ======= PACKAGE 3 — EDIT below ======= -->
+        <div class="package-card reveal">
+          <div class="package-name">Premium</div>
+          <!-- EDIT: Price -->
+          <div class="package-price">£500</div>
+          <div class="package-price-note">per event</div>
+          <div class="package-divider"></div>
+          <ul class="package-features">
+            <li>Full-day coverage (up to 8 hrs)</li>
+            <li>3 reels + highlight cut</li>
+            <li>20 edited graphics/stills</li>
+            <li>Same-day reel guaranteed</li>
+            <li>Unlimited revisions</li>
+            <li>Monthly retainer available</li>
+          </ul>
+          <a href="#contact" class="package-cta">Enquire</a>
+        </div>
+
+      </div>
+
+      <!-- EDIT: Update this note if needed -->
+      <p class="packages-note reveal">
+        All packages include travel within Greater London.
+        Wedding packages available — <a href="#contact" style="color:var(--crimson);">get in touch</a> for a custom quote.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT
+       ============================================================ -->
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="contact-label reveal">Get in touch</p>
+      <h2 class="contact-heading reveal">
+        Let's make<br />something<br /><em>worth sharing.</em>
+      </h2>
+      <p class="contact-sub reveal">
+        Whether you have a date in mind or you're still planning —
+        drop me a message and let's talk.
+      </p>
+
+      <div class="contact-buttons reveal">
+        <!-- EDIT: Replace with your actual email address -->
+        <a href="mailto:hello@capturesbynoor.com" class="btn-amber">
+          Email me
+        </a>
+        <!-- EDIT: Replace with your Instagram profile URL -->
+        <a href="https://instagram.com/captures_bynoor" target="_blank" class="btn-ghost">
+          DM on Instagram
+        </a>
+      </div>
+
+      <!-- EDIT: Your Instagram handle -->
+      <p class="contact-handle reveal">@captures_bynoor</p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <div class="footer-logo">captures <span>by noor</span></div>
+    <!-- EDIT: Update the year if needed -->
+    <p class="footer-copy">© 2026 captures by noor. London.</p>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script>
+    // --- Mobile nav toggle ---
+    const toggle   = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      toggle.setAttribute('aria-label',
+        navLinks.classList.contains('open') ? 'Close menu' : 'Open menu');
+    });
+
+    function closeNav() {
+      navLinks.classList.remove('open');
+    }
+
+    // --- Scroll reveal ---
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
